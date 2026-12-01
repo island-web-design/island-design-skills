@@ -7,3 +7,5 @@ Groups: Island (island-brand, island-design-agent, better-design-workflow, inspi
 island-brand, island-design-agent and better-design-workflow come from skill-builder (the editable originals). The rest were copied from Documents/ChatGPT/ai-client/skills, camillas-at-the-mill, island-workspace and island-inspiration-planner. Island Web UI's brand MCP and planning skills are in island-monorepo/plugins/island-web-ui.
 
 Install: `./install.sh` symlinks every skill into ~/.claude/skills, ~/.codex/skills and ~/.agents/skills (skips ones that already exist).
+
+The [Island Web UI plugin](https://github.com/island-web-design/island-monorepo/tree/main/plugins/island-web-ui) supplies the planning entry point and read-only brand MCP. The `design-thinker`, `skill-creator`, `website-cloning`, and `seo-auditor` skills originate from the Replit skill bundle and are maintained here; install them with the other skills above.
