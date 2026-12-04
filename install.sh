@@ -14,6 +14,17 @@ for dest in "$HOME/.claude/skills" "$HOME/.codex/skills" "$HOME/.agents/skills" 
   for d in "$here"/skills/*/ "$builder"/skills/island-brand/ "$builder"/skills/island-design-agent/ "$builder"/skills/better-design-workflow/; do
     [ -f "$d/SKILL.md" ] || continue
     n="$(basename "$d")"
+    # Migrate only links made by the previous installer to the removed copies.
+    if [ -L "$dest/$n" ] && [ "$(readlink "$dest/$n")" = "$here/skills/$n" ]; then
+      case "$n" in
+        island-brand|island-design-agent|better-design-workflow)
+          rm "$dest/$n"
+          ln -s "${d%/}" "$dest/$n"
+          echo "migrated $dest/$n"
+          continue
+          ;;
+      esac
+    fi
     if [ -e "$dest/$n" ] || [ -L "$dest/$n" ]; then
       echo "skip $dest/$n (exists)"
     else
