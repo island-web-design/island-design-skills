@@ -1,11 +1,24 @@
 #!/usr/bin/env bash
-# Symlink every skill in this repo into the agent skill folders.
+# Install design skills and the authoritative custom originals; preserve existing entries.
 set -eu
 here="$(cd "$(dirname "$0")" && pwd)"
-for dest in "$HOME/.claude/skills" "$HOME/.codex/skills" "$HOME/.agents/skills" "${XDG_CONFIG_HOME:-$HOME/.config}/opencode/skills" "$HOME/.devin/skills"; do
+builder="${ISLAND_SKILL_BUILDER:-$(dirname "$here")/skill-builder}"
+for n in island-brand island-design-agent better-design-workflow; do
+  if [ ! -f "$builder/skills/$n/SKILL.md" ]; then
+    printf 'Missing custom skill %s. Check out skill-builder alongside this repository or set ISLAND_SKILL_BUILDER. Nothing was installed.\n' "$n" >&2
+    exit 1
+  fi
+done
+for dest in "$HOME/.claude/skills" "$HOME/.codex/skills" "$HOME/.agents/skills" "${XDG_CONFIG_HOME:-$HOME/.config}/opencode/skills"; do
   mkdir -p "$dest"
-  for d in "$here"/skills/*/; do
+  for d in "$here"/skills/*/ "$builder"/skills/island-brand/ "$builder"/skills/island-design-agent/ "$builder"/skills/better-design-workflow/; do
+    [ -f "$d/SKILL.md" ] || continue
     n="$(basename "$d")"
-    if [ -e "$dest/$n" ] || [ -L "$dest/$n" ]; then echo "skip $dest/$n (exists)"; else ln -s "${d%/}" "$dest/$n"; echo "linked $dest/$n"; fi
+    if [ -e "$dest/$n" ] || [ -L "$dest/$n" ]; then
+      echo "skip $dest/$n (exists)"
+    else
+      ln -s "${d%/}" "$dest/$n"
+      echo "linked $dest/$n"
+    fi
   done
 done

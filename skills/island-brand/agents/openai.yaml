@@ -1,6 +1,0 @@
-interface:
-  display_name: "Island Brand"
-  short_description: "Use shared Island branding across apps and design"
-  default_prompt: "Use $island-brand and the original island-knowledge brand folder to apply the selected identity, typography and artwork to this output."
-policy:
-  allow_implicit_invocation: true

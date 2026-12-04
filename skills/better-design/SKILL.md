@@ -1,11 +1,13 @@
 ---
 name: better-design
-description: Load before you build or change any user interface, page, screen, component, form, onboarding or styling, in React, SwiftUI, React Native or HTML. It gives the design system, components and design rules to use.
+description: Use only when Jordan explicitly requests Better Design for a design or interface task. Provides its design systems, components and review tools.
 ---
 
 # Better Design
 
-Do these steps before you create a file or install a package. The tools are named `better-design_<tool>`. If they are not in your tool list yet, the server is still connecting: read the project files once, then call them.
+Use this skill only when Jordan explicitly requests Better Design. Otherwise use the appropriate project, design and brand guidance.
+
+When requested, do these steps before you create a file or install a package. The tools are named `better-design_<tool>`. If they are not in your tool list yet, the server is still connecting: read the project files once, then call them.
 
 1. Call `better-design_find-design-system` with what the product is and who uses it, such as `habit tracker web app for individuals`. Take the top match whose description fits who uses the product, not its subject: a consumer app never takes a system made for developer tools.
 2. With no project yet, call `better-design_get-design-system-kit` with its `designSystemId`, target `react` and `install: true`. The server creates the project in this empty folder and installs every component. Do not run `npm create vite`, `create-vite` or `tailwindcss init` yourself. For a SwiftUI or React Native app, call it with target `swiftui` or `react-native` instead: the server writes the kit's files into this folder, and its reply lists every view, token and modifier in them. Build from that list. Never open the kit's files: they are long, and reading them fills your context before you write a screen.
